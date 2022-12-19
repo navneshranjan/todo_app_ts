@@ -10,8 +10,8 @@ const App: React.FC = () => {
   const handleAdd = (e: React.SyntheticEvent) => {
     e.preventDefault();
     if (todo) setTodos([...todos, { id: Date.now(), todo, isDone: false }]);
+    setTodo("");
   };
-  console.log("onAdd", todos);
 
   return (
     <>
