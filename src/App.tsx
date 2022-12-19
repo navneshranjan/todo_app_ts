@@ -14,10 +14,12 @@ const App: React.FC = () => {
   console.log("onAdd", todos);
 
   return (
-    <div className="App">
-      <span className="heading">Taskify</span>
-      <InputFields todo={todo} setTodo={setTodo} handleAdd={handleAdd} />
-    </div>
+    <>
+      <div className="App">
+        <span className="heading">Taskify</span>
+        <InputFields todo={todo} setTodo={setTodo} handleAdd={handleAdd} />
+      </div>
+    </>
   );
 };
 
