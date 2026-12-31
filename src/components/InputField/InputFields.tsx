@@ -1,4 +1,4 @@
-import React, { FC } from "react";
+import React, { FC, useRef } from "react";
 import "./index.css";
 
 interface inputFieldProps {
@@ -8,9 +8,17 @@ interface inputFieldProps {
 }
 
 const InputFields = ({ todo, setTodo, handleAdd }: inputFieldProps) => {
+  const inputRef = useRef<HTMLInputElement>(null);
   return (
-    <form className="input" onSubmit={handleAdd}>
+    <form
+      className="input"
+      onSubmit={(e) => {
+        handleAdd(e);
+        inputRef.current?.blur();
+      }}
+    >
       <input
+        ref={inputRef}
         type="text"
         className="input_box"
         placeholder="Enter your task"

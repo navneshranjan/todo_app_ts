@@ -1,6 +1,7 @@
 import React from "react";
 import "./App.css";
 import InputFields from "./components/InputField/InputFields";
+import TodoList from "./components/todolist/TodoList";
 import { Todo } from "./model";
 
 const App: React.FC = () => {
@@ -18,6 +19,7 @@ const App: React.FC = () => {
       <div className="App">
         <span className="heading">Taskify</span>
         <InputFields todo={todo} setTodo={setTodo} handleAdd={handleAdd} />
+        <TodoList todos={todos} setTodos={setTodos} />
       </div>
     </>
   );
